@@ -1,0 +1,12 @@
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: WRAPPED_YEAR
+    value: ""
+  - name: WRAPPED_TIMEZONE
+    value: "UTC"
+  - name: WRAPPED_ORG_NAME
+    value: "Our"
+  - name: WRAPPED_ALLOW_NAMES
+    value: "true"

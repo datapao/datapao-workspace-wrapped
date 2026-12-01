@@ -1,0 +1,31 @@
+resources:
+  jobs:
+    wrapped_setup:
+      name: workspace-wrapped-setup
+      description: >
+        Creates the Workspace Wrapped SQL warehouse and app if missing, redeploys the app source from this
+        bundle, grants the app's service principal read access to the system tables it queries, and lets
+        ${var.viewer_group} open the app. Run it after every `databricks bundle deploy`.
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: setup_app
+          environment_key: setup
+          spark_python_task:
+            python_file: ../deploy/setup_app.py
+            parameters:
+              - --app-name=${var.app_name}
+              - --warehouse-name=${var.warehouse_name}
+              - --source-path=${workspace.file_path}/app
+              - --year=${var.year}
+              - --timezone=${var.timezone}
+              - --org-name=${var.org_name}
+              - --allow-names=${var.allow_names}
+              - --viewer-group=${var.viewer_group}
+      environments:
+        - environment_key: setup
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk==0.171.0
+      tags:
+        project: workspace-wrapped
